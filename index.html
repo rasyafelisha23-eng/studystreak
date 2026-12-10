@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Streak — Keep Learning, Keep Your Flame Alive.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+  <div id="app"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATABASE RESMI KELAS X-9 (32 SISWA, 2 GURU, 1 ADMIN) & DATA AWAL MVP
+    // =========================================================================
+    const CLASS_CODE = "X9-2026";
+    const STORAGE_KEY = "study_streak_secure_x9_v3";
+
+    const DATABASE_AKUN_X9 = [
+  {
+    "id": 1,
+    "role": "Siswa",
+    "name": "AGI MOCHAMMAD VASA",
+    "username": "agi mochammad vasa_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 2,
+    "role": "Siswa",
+    "name": "AISYAH KAMILIA JASMINE IRAWAN",
+    "username": "aisyah kamilia jasmine irawan_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 3,
+    "role": "Siswa",
+    "name": "ANINDYA RIZQIANI PUTRI",
+    "username": "anindya rizqiani putri_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 4,
+    "role": "Siswa",
+    "name": "AZ-ZAHRA NURCIPTANINGTYAS",
+    "username": "az-zahra nurciptaningtyas_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 5,
+    "role": "Siswa",
+    "name": "DHAFIN TSABITUL AZMI",
+    "username": "dhafin tsabitul azmi_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 6,
+    "role": "Siswa",
+    "name": "HALIYA SURYA SIDDIQ",
+    "username": "haliya surya siddiq_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 7,
+    "role": "Siswa",
+    "name": "HAMAS ARIF MAULANA",
+    "username": "hamas arif maulana_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 8,
+    "role": "Siswa",
+    "name": "KAVIANDRA MIKAIL H",
+    "username": "kaviandra mikail h_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 9,
+    "role": "Siswa",
+    "name": "KAYLA ANGELINA GUNAWAN",
+    "username": "kayla angelina gunawan_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 10,
+    "role": "Siswa",
+    "name": "KEISHA ZAKIAH HERMAWAN",
+    "username": "keisha zakiah hermawan_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 11,
+    "role": "Siswa",
+    "name": "M. FARIS AZFAR",
+    "username": "m. faris azfar_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 12,
+    "role": "Siswa",
+    "name": "MAULA QOLBU SURYADI REZI",
+    "username": "maula qolbu suryadi rezi_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 13,
+    "role": "Siswa",
+    "name": "MUFIDA AYDIN WAFI",
+    "username": "mufida aydin wafi_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 14,
+    "role": "Siswa",
+    "name": "MUHAMMAD HAFIZH ALBAR",
+    "username": "muhammad hafizh albar_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 15,
+    "role": "Siswa",
+    "name": "MUHAMMAD RAYHAN VARIANSYAH",
+    "username": "muhammad rayhan variansyah_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 16,
+    "role": "Siswa",
+    "name": "MUHAMMAD REVAN ALFARIZY",
+    "username": "muhammad revan alfarizy_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 17,
+    "role": "Siswa",
+    "name": "MUHAMMAD WILDAN AL AZMI",
+    "username": "muhammad wildan al azmi_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 18,
+    "role": "Siswa",
+    "name": "NADIRA MULKI LUTFIAH",
+    "username": "nadira mulki lutfiah_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 19,
+    "role": "Siswa",
+    "name": "NADZIF AHNAF TSAQIF",
+    "username": "nadzif ahnaf tsaqif_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 20,
+    "role": "Siswa",
+    "name": "NASHWA ZAFIRA SANA PURWOKO",
+    "username": "nashwa zafira sana purwoko_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 21,
+    "role": "Siswa",
+    "name": "NATASYA APIEL HELPIRA",
+    "username": "natasya apiel helpira_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 22,
+    "role": "Siswa",
+    "name": "NAYLA PUTRI AZ-ZAHRA",
+    "username": "nayla putri az-zahra_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 23,
+    "role": "Siswa",
+    "name": "PAJRIL HADYAN GHIFARI",
+    "username": "pajril hadyan ghifari_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 24,
+    "role": "Siswa",
+    "name": "RAFI PANDYA AHMAD KRISTYOHABIBAWA",
+    "username": "rafi pandya ahmad kristyohabibawa_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 25,
+    "role": "Siswa",
+    "name": "RAIHAN AUFAA PUTRA NURANI",
+    "username": "raihan aufaa putra nurani_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 26,
+    "role": "Siswa",
+    "name": "RASYA FELISHA ALFARESTA SETIAWAN",
+    "username": "rasya felisha alfaresta setiawan_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 27,
+    "role": "Siswa",
+    "name": "REYSAN EFRILL HERVIADI",
+    "username": "reysan efrill herviadi_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 28,
+    "role": "Siswa",
+    "name": "RIFQI MUHSIN ALTAF",
+    "username": "rifqi muhsin altaf_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 29,
+    "role": "Siswa",
+    "name": "SHANDRA APRILYA SIDABUTAR",
+    "username": "shandra aprilya sidabutar_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 30,
+    "role": "Siswa",
+    "name": "SYAHLA' SALSABILA BASAR",
+    "username": "syahla' salsabila basar_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 31,
+    "role": "Siswa",
+    "name": "SYIFA SILVIA",
+    "username": "syifa silvia_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 32,
+    "role": "Siswa",
+    "name": "YASMIN ZAHIRA KHAIRUNA",
+    "username": "yasmin zahira khairuna_study.id",
+    "password": "siswa123",
+    "className": "Kelas X-9",
+    "classCode": "X9-2026",
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 33,
+    "role": "Admin",
+    "name": "Group 4",
+    "username": "group4_study.id",
+    "password": "admin123",
+    "className": "Semua Kelas",
+    "classCode": null,
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 34,
+    "role": "Guru Matematika",
+    "name": "Ibu Eka",
+    "username": "ibu eka_study.id",
+    "password": "guru123",
+    "className": "Semua Kelas",
+    "classCode": null,
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  },
+  {
+    "id": 35,
+    "role": "Guru KKA",
+    "name": "Ibu Wina",
+    "username": "ibu wina_study.id",
+    "password": "guru123",
+    "className": "Semua Kelas",
+    "classCode": null,
+    "status": "Aktif",
+    "streak": 0,
+    "lastStreakDate": null,
+    "lastQuizDate": null,
+    "tasksDone": 0,
+    "quizDone": 0
+  }
+];
+
+    const INITIAL_TASKS = [
+      {
+        id: "task-1",
+        title: "Latihan Fungsi Linear & Persamaan Kuadrat",
+        subject: "Matematika",
+        className: "Kelas X-9",
+        teacher: "Ibu Eka",
+        createdAt: "2026-12-08",
+        deadline: "2026-12-14",
+        instruction: "Kerjakan soal latihan fungsi linear f(x) = ax + b dan tentukan akar-akar persamaan kuadrat beserta langkah penyelesaiannya.",
+        submissions: []
+      },
+      {
+        id: "task-2",
+        title: "Analisis Dekomposisi & Algoritma Masalah Sehari-hari",
+        subject: "KKA",
+        className: "Kelas X-9",
+        teacher: "Ibu Wina",
+        createdAt: "2026-12-09",
+        deadline: "2026-12-16",
+        instruction: "Buat studi kasus penerapan 4 pilar berpikir komputasional (Dekomposisi, Pengenalan Pola, Abstraksi, Algoritma) dalam kegiatan sekolah.",
+        submissions: []
+      }
+    ];
+
+    const DAILY_QUIZ_BANK = [
+      {
+        id: "q-1",
+        subject: "Matematika",
+        question: "Diketahui fungsi f(x) = 3x - 4. Berapakah nilai dari f(5)?",
+        options: ["9", "11", "15", "19"],
+        correctIndex: 1,
+        explanation: "Substitusikan x = 5 ke f(x) = 3x - 4, diperoleh f(5) = 3(5) - 4 = 15 - 4 = 11."
+      },
+      {
+        id: "q-2",
+        subject: "KKA",
+        question: "Proses menyaring informasi yang tidak relevan agar fokus pada inti persoalan dalam berpikir komputasional disebut...",
+        options: ["Dekomposisi", "Abstraksi", "Iterasi", "Kompilasi"],
+        correctIndex: 1,
+        explanation: "Abstraksi berfokus pada penyaringan detail yang tidak penting sehingga pola utama masalah terlihat jelas."
+      },
+      {
+        id: "q-3",
+        subject: "Matematika",
+        question: "Himpunan penyelesaian dari x² - 7x + 12 = 0 adalah...",
+        options: ["{2, 6}", "{3, 4}", "{-3, -4}", "{1, 12}"],
+        correctIndex: 1,
+        explanation: "Faktorkan x² - 7x + 12 menjadi (x - 3)(x - 4) = 0, sehingga x = 3 dan x = 4."
+      },
+      {
+        id: "q-4",
+        subject: "KKA",
+        question: "Urutan langkah logis dan sistematis untuk menyelesaikan suatu masalah disebut...",
+        options: ["Algoritma", "Variabel", "Debugging", "Enkripsi"],
+        correctIndex: 0,
+        explanation: "Algoritma adalah rangkaian instruksi terurut dan logis untuk mencapai solusi dari sebuah masalah."
+      }
+    ];
+
+    // =========================================================================
+    // 2. LOGIKA TANGGAL & FIRE STREAK OTOMATIS (RESET 0 JIKA TERLEWAT 1 HARI)
+    // =========================================================================
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function diffDaysISO(fromISO, toISO) {
+      if (!fromISO || !toISO) return null;
+      const [y1, m1, d1] = fromISO.split("-").map(Number);
+      const [y2, m2, d2] = toISO.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.floor((t2 - t1) / 86400000);
+    }
+
+    // Evaluasi otomatis: jika siswa tidak menyetor tugas maupun mengerjakan kuis pada 1 hari penuh (selisih > 1 hari), streak padam menjadi 0
+    function syncDailyStreakStatus(users) {
+      const today = getTodayISO();
+      let changed = false;
+      users.forEach((u) => {
+        if (u.role === "Siswa" && u.streak > 0 && u.lastStreakDate) {
+          const gap = diffDaysISO(u.lastStreakDate, today);
+          if (gap !== null && gap > 1) {
+            u.streak = 0;
+            u.lastStreakDate = null;
+            changed = true;
+          }
+        }
+      });
+      return changed;
+    }
+
+    // Tambah streak secara otomatis maksimal +1 per hari ketika menyetor tugas final ATAU menyelesaikan kuis harian
+    function recordDailyStreakActivity(userObj, activityType) {
+      if (!userObj || userObj.role !== "Siswa") return false;
+      const today = getTodayISO();
+      syncDailyStreakStatus(state.users);
+
+      if (userObj.lastStreakDate === today) {
+        // Hari ini streak sudah menyala (+1 sudah tercatat hari ini)
+        return false;
+      }
+      userObj.streak = (userObj.streak || 0) + 1;
+      userObj.lastStreakDate = today;
+      return true;
+    }
+
+    function getStreakMeta(days) {
+      if (days <= 0) return { label: "Padam (0 Hari)", gradient: "from-slate-400 to-slate-600", active: false };
+      if (days > 300) return { label: "Variasi 50+ Hari", gradient: "from-amber-400 via-pink-500 to-indigo-600", active: true };
+      if (days >= 251) return { label: "Pelangi", gradient: "from-red-500 via-yellow-400 to-cyan-500", active: true };
+      if (days >= 201) return { label: "Hijau", gradient: "from-emerald-400 to-green-600", active: true };
+      if (days >= 151) return { label: "Ungu", gradient: "from-purple-400 to-violet-600", active: true };
+      if (days >= 101) return { label: "Biru", gradient: "from-sky-400 to-blue-600", active: true };
+      if (days >= 51) return { label: "Merah", gradient: "from-rose-500 to-red-600", active: true };
+      if (days >= 11) return { label: "Oranye", gradient: "from-orange-400 to-amber-600", active: true };
+      return { label: "Kuning", gradient: "from-yellow-300 to-amber-500", active: true };
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PENYIMPANAN AMAN
+    // =========================================================================
+    function createInitialState() {
+      return {
+        dark: false,
+        authMode: "login",
+        currentUser: null,
+        activeTab: "dashboard",
+        users: JSON.parse(JSON.stringify(DATABASE_AKUN_X9)),
+        tasks: JSON.parse(JSON.stringify(INITIAL_TASKS)),
+        selectedTaskId: "task-1",
+        draftAnswers: {},
+        draftFiles: {},
+        aiAnalyses: {},
+        extractedTaskPreview: null,
+        quizIndex: 0,
+        selectedOption: null,
+        quizFeedback: null,
+        notifications: [
+          { id: 1, channel: "In-App", title: "Selamat datang di Study Streak Kelas X-9", time: "Hari ini", read: false },
+          { id: 2, channel: "Browser", title: "Setor tugas atau selesaikan kuis harian 1x/hari agar Fire Streak tetap menyala!", time: "Hari ini", read: false }
+        ],
+        notifPrefs: { inApp: true, browser: true, email: true, whatsapp: false },
+        showNotifPanel: false,
+        toast: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length >= 35) {
+            syncDailyStreakStatus(parsed.users);
+            if (parsed.currentUser) {
+              const fresh = parsed.users.find((u) => u.id === parsed.currentUser.id);
+              if (fresh) parsed.currentUser = fresh;
+            }
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return createInitialState();
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      syncDailyStreakStatus(state.users);
+      if (state.currentUser) {
+        const fresh = state.users.find((u) => u.id === state.currentUser.id);
+        if (fresh) state.currentUser = fresh;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+      document.documentElement.classList.toggle("dark", !!state.dark);
+    }
+
+    function notify(msg) {
+      state.toast = msg;
+      render();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        state.toast = null;
+        render();
+      }, 3500);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 4. AUTENTIKASI MANUAL & REGISTRASI (TANPA LOGIN OTOMATIS)
+    // =========================================================================
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = (document.getElementById("login-user")?.value || "").trim().toLowerCase();
+      const p = document.getElementById("login-pass")?.value || "";
+      const account = state.users.find((x) => x.username.toLowerCase() === u && x.password === p);
+      if (!account) {
+        notify("Login gagal: Username atau password salah.");
+        return;
+      }
+      if (account.status === "Menunggu Persetujuan Admin") {
+        notify("Akun Guru Anda masih menunggu persetujuan Admin.");
+        return;
+      }
+      syncDailyStreakStatus(state.users);
+      state.currentUser = account;
+      state.activeTab = "dashboard";
+      saveState();
+      notify(`Selamat datang, ${account.name}!`);
+      render();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const role = document.getElementById("reg-role").value;
+      const name = document.getElementById("reg-name").value.trim();
+      const username = document.getElementById("reg-username").value.trim().toLowerCase();
+      const password = document.getElementById("reg-pass").value;
+      const classCode = document.getElementById("reg-code").value.trim().toUpperCase();
+
+      if (!name || !username || !password) {
+        notify("Lengkapi seluruh data pendaftaran.");
+        return;
+      }
+      if (state.users.some((x) => x.username.toLowerCase() === username)) {
+        notify("Username sudah digunakan. Pilih username lain.");
+        return;
+      }
+
+      const isTeacher = role.startsWith("Guru");
+      const newUser = {
+        id: Date.now(),
+        role,
+        name: role === "Siswa" ? name.toUpperCase() : name,
+        username,
+        password,
+        className: classCode === CLASS_CODE ? "Kelas X-9" : (classCode || "Kelas X-9"),
+        classCode: classCode || CLASS_CODE,
+        status: isTeacher ? "Menunggu Persetujuan Admin" : "Aktif",
+        streak: 0,
+        lastStreakDate: null,
+        lastQuizDate: null,
+        tasksDone: 0,
+        quizDone: 0
+      };
+
+      state.users.push(newUser);
+      state.authMode = "login";
+      saveState();
+      if (isTeacher) {
+        notify("Pendaftaran Guru berhasil! Menunggu persetujuan Admin.");
+      } else {
+        notify("Pendaftaran Siswa berhasil! Silakan masukkan username dan password Anda.");
+      }
+      render();
+    }
+
+    function logout() {
+      state.currentUser = null;
+      state.showNotifPanel = false;
+      saveState();
+      render();
+    }
+
+    // =========================================================================
+    // 5. GANTI PASSWORD DI PROFIL (USERNAME TERKUNCI / TIDAK BISA DIUBAH)
+    // =========================================================================
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const oldPass = document.getElementById("old-password")?.value || "";
+      const newPass = document.getElementById("new-password")?.value || "";
+      const confirmPass = document.getElementById("confirm-password")?.value || "";
+
+      const userRecord = state.users.find((u) => u.id === state.currentUser.id);
+      if (!userRecord) return;
+
+      if (oldPass !== userRecord.password) {
+        notify("Password lama tidak sesuai.");
+        return;
+      }
+      if (newPass.length < 4) {
+        notify("Password baru minimal 4 karakter.");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        notify("Konfirmasi password baru tidak cocok.");
+        return;
+      }
+
+      userRecord.password = newPass;
+      state.currentUser = userRecord;
+      saveState();
+      e.target.reset();
+      notify("Password berhasil diperbarui! Gunakan password baru saat login berikutnya.");
+      render();
+    }
+
+    // =========================================================================
+    // 6. RENDER HALAMAN LOGIN & REGISTRASI (BERSIH TANPA AUTO-LOGIN)
+    // =========================================================================
+    function renderAuthView() {
+      return `
+        <div class="min-h-screen flex flex-col justify-center px-4 py-10">
+          <div class="max-w-md w-full mx-auto">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="flame" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h1 class="text-xl font-extrabold tracking-tight">Study Streak</h1>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Keep Learning, Keep Your Flame Alive • Kelas X-9</p>
+                </div>
+              </div>
+              <button onclick="toggleDark()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900">
+                ${state.dark ? "☀️ Light" : "🌙 Dark"}
+              </button>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm">
+              <div class="flex gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 mb-5">
+                <button onclick="setAuthMode('login')" class="flex-1 py-2 rounded-lg text-xs font-bold transition ${state.authMode === 'login' ? 'bg-white dark:bg-slate-800 shadow text-orange-600' : 'text-slate-500'}">
+                  Masuk (Login)
+                </button>
+                <button onclick="setAuthMode('register')" class="flex-1 py-2 rounded-lg text-xs font-bold transition ${state.authMode === 'register' ? 'bg-white dark:bg-slate-800 shadow text-orange-600' : 'text-slate-500'}">
+                  Daftar Akun
+                </button>
+              </div>
+
+              ${state.authMode === "login" ? `
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Username</label>
+                    <input id="login-user" type="text" required autocomplete="username" placeholder="Masukkan username Anda"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+                    <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Masukkan password Anda"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow transition">
+                    Masuk ke Aplikasi
+                  </button>
+                </form>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-4 text-center">
+                  Gunakan akun resmi Kelas X-9 yang telah terdaftar. Setelah masuk, Anda dapat mengganti password melalui menu <strong>Profil</strong>.
+                </p>
+              ` : `
+                <form onsubmit="handleRegister(event)" class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Peran Pengguna</label>
+                    <select id="reg-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+                      <option value="Siswa">Siswa</option>
+                      <option value="Guru Mata Pelajaran">Guru (Perlu Persetujuan Admin)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Nama Lengkap</label>
+                    <input id="reg-name" type="text" required placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">Username</label>
+                    <input id="reg-username" type="text" required placeholder="nama lengkap_study.id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-500 mb-1">Password</label>
+                      <input id="reg-pass" type="password" required placeholder="Kata sandi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-500 mb-1">Kode Kelas</label>
+                      <input id="reg-code" type="text" value="${CLASS_CODE}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">
+                    Daftarkan Akun
+                  </button>
+                </form>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. RENDER WORKSPACE UTAMA (SISWA, GURU, ADMIN)
+    // =========================================================================
+    function renderWorkspace() {
+      const user = state.currentUser;
+      const isAdmin = user.role === "Admin";
+      const isTeacher = user.role.startsWith("Guru");
+      const isStudent = user.role === "Siswa";
+
+      const tabs = [
+        { id: "dashboard", label: "Dashboard", icon: "layout-dashboard" },
+        { id: "tasks", label: isTeacher ? "Kelola Tugas & Penilaian" : "Tugas & AI", icon: "book-open" },
+        { id: "quiz", label: "Kuis Harian", icon: "sparkles" },
+        { id: "streak", label: "Fire Streak & Rank", icon: "flame" },
+        ...(isAdmin ? [{ id: "admin", label: "Panel Admin", icon: "shield-check" }] : []),
+        { id: "profile", label: "Profil & Password", icon: "user" }
+      ];
+
+      const unreadCount = state.notifications.filter((n) => !n.read).length;
+
+      return `
+        <div class="min-h-screen flex flex-col md:flex-row">
+          <!-- SIDEBAR DESKTOP -->
+          <aside class="hidden md:flex md:w-64 md:flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 shrink-0">
+            <div class="flex items-center gap-3 px-2 py-2 mb-6">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 text-white flex items-center justify-center shadow">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm leading-tight">Study Streak</div>
+                <div class="text-[11px] text-slate-500">${esc(user.className)} • ${CLASS_CODE}</div>
+              </div>
+            </div>
+
+            <nav class="space-y-1 flex-1">
+              ${tabs.map((t) => `
+                <button onclick="setTab('${t.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${state.activeTab === t.id ? "bg-orange-600 text-white shadow-sm" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}">
+                  <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                  <span>${t.label}</span>
+                </button>
+              `).join("")}
+            </nav>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950">
+                <p class="text-xs font-extrabold truncate">${esc(user.name)}</p>
+                <p class="text-[11px] text-orange-600 dark:text-orange-400 font-semibold">${esc(user.role)}</p>
+              </div>
+              <button onclick="logout()" class="w-full py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-red-100 hover:text-red-700 text-xs font-bold">
+                Keluar Akun
+              </button>
+            </div>
+          </aside>
+
+          <!-- KONTEN UTAMA -->
+          <div class="flex-1 flex flex-col min-w-0">
+            <header class="sticky top-0 z-20 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 md:px-6 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-extrabold text-sm md:text-base">${tabs.find((x) => x.id === state.activeTab)?.label || "Dashboard"}</h2>
+                <p class="text-[11px] text-slate-500">Login sebagai ${esc(user.name)} (${esc(user.role)})</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleNotifPanel()" class="relative px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
+                  🔔 Notifikasi ${unreadCount > 0 ? `<span class="ml-1 px-1.5 py-0.5 rounded-full bg-orange-600 text-white text-[10px]">${unreadCount}</span>` : ""}
+                </button>
+                <button onclick="toggleDark()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold">
+                  ${state.dark ? "☀️" : "🌙"}
+                </button>
+                <button onclick="logout()" class="md:hidden px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">
+                  Keluar
+                </button>
+              </div>
+            </header>
+
+            ${state.showNotifPanel ? `
+              <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:px-6 py-4">
+                <div class="max-w-4xl mx-auto space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pusat Notifikasi</span>
+                    <button onclick="markAllNotifRead()" class="text-xs font-bold text-orange-600 hover:underline">Tandai semua dibaca</button>
+                  </div>
+                  ${state.notifications.map((n) => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 flex items-center justify-between gap-2 text-xs">
+                      <div>
+                        <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 font-bold text-[10px]">${n.channel}</span>
+                        <span class="ml-2 font-medium">${esc(n.title)}</span>
+                      </div>
+                      <span class="text-slate-400 text-[11px]">${n.time}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <main class="flex-1 p-4 md:p-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto">
+              ${state.activeTab === "dashboard" ? renderDashboardTab(user, isStudent, isTeacher, isAdmin) : ""}
+              ${state.activeTab === "tasks" ? renderTasksTab(user, isTeacher, isAdmin) : ""}
+              ${state.activeTab === "quiz" ? renderQuizTab(user) : ""}
+              ${state.activeTab === "streak" ? renderStreakTab(user) : ""}
+              ${state.activeTab === "admin" && isAdmin ? renderAdminTab() : ""}
+              ${state.activeTab === "profile" ? renderProfileTab(user) : ""}
+            </main>
+          </div>
+
+          <!-- BOTTOM NAVIGATION MOBILE -->
+          <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-around py-2 z-20">
+            ${tabs.slice(0, 5).map((t) => `
+              <button onclick="setTab('${t.id}')" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold ${state.activeTab === t.id ? "text-orange-600" : "text-slate-500"}">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                <span>${t.label.split(" ")[0]}</span>
+              </button>
+            `).join("")}
+          </nav>
+        </div>
+      `;
+    }
+
+    function renderDashboardTab(user, isStudent, isTeacher, isAdmin) {
+      const today = getTodayISO();
+      const meta = getStreakMeta(user.streak || 0);
+      const streakDoneToday = isStudent && user.lastStreakDate === today;
+      const students = state.users.filter((u) => u.role === "Siswa").sort((a, b) => (b.streak || 0) - (a.streak || 0));
+      const totalSubmissions = state.tasks.reduce((acc, t) => acc + t.submissions.length, 0);
+
+      return `
+        <div class="space-y-6">
+          ${isStudent ? `
+            <div class="p-4 rounded-2xl border ${streakDoneToday ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800" : "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800"} flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">${streakDoneToday ? "🔥" : "⚠️"}</span>
+                <div>
+                  <p class="text-xs font-extrabold ${streakDoneToday ? "text-emerald-800 dark:text-emerald-300" : "text-amber-800 dark:text-amber-300"}">
+                    ${streakDoneToday
+                      ? `Fire Streak Hari Ini (${today}) Sudah Menyala! (${user.streak} Hari)`
+                      : `Fire Streak Hari Ini (${today}) Belum Menyala!`}
+                  </p>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-400">
+                    ${streakDoneToday
+                      ? "Konsistensi belajar hari ini sudah tercatat. Kembali lagi besok untuk menyalakan streak berikutnya."
+                      : "Setor tugas final atau selesaikan kuis harian 1x hari ini agar streak bertambah. Jika terlewat 1 hari penuh, streak otomatis padam menjadi 0."}
+                  </p>
+                </div>
+              </div>
+              ${!streakDoneToday ? `
+                <div class="flex gap-2">
+                  <button onclick="setTab('tasks')" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-bold">Setor Tugas</button>
+                  <button onclick="setTab('quiz')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Kerjakan Kuis</button>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <p class="text-xs text-slate-500">${isStudent ? "Fire Streak Otomatis" : "Siswa Streak Aktif Hari Ini"}</p>
+              <p class="text-2xl font-extrabold mt-1">${isStudent ? `${user.streak} Hari` : `${students.filter((s) => s.streak > 0).length} / ${students.length}`}</p>
+              <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r ${meta.gradient} text-white">
+                ${isStudent ? `Api ${meta.label}` : "Terhitung Otomatis"}
+              </span>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <p class="text-xs text-slate-500">Tugas Kelas X-9</p>
+              <p class="text-2xl font-extrabold mt-1">${state.tasks.length} Tugas</p>
+              <p class="text-xs text-slate-400 mt-2">Matematika (Ibu Eka) & KKA (Ibu Wina)</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <p class="text-xs text-slate-500">${isStudent ? "Tugas Disetor" : "Total Pengumpulan"}</p>
+              <p class="text-2xl font-extrabold mt-1">${isStudent ? user.tasksDone : totalSubmissions}</p>
+              <p class="text-xs text-slate-400 mt-2">Kode Kelas: ${CLASS_CODE}</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+              <p class="text-xs text-slate-500">${isStudent ? "Kuis Harian Selesai" : "Total Akun Sistem"}</p>
+              <p class="text-2xl font-extrabold mt-1">${isStudent ? user.quizDone : state.users.length}</p>
+              <p class="text-xs text-slate-400 mt-2">Batas kuis: 1x per hari</p>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-extrabold text-sm">Daftar Tugas Aktif</h3>
+                <button onclick="setTab('tasks')" class="text-xs font-bold text-orange-600 hover:underline">Buka Halaman Tugas →</button>
+              </div>
+              <div class="space-y-3">
+                ${state.tasks.map((t) => `
+                  <div class="p-4 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-[11px] font-bold">${esc(t.subject)}</span>
+                        <span class="text-xs text-slate-500">Tenggat: <strong>${esc(t.deadline)}</strong></span>
+                      </div>
+                      <h4 class="font-bold text-sm mt-1">${esc(t.title)}</h4>
+                      <p class="text-xs text-slate-500 mt-0.5">Guru: ${esc(t.teacher)} • Terkumpul: ${t.submissions.length}/32 siswa</p>
+                    </div>
+                    <button onclick="openTaskDetail('${t.id}')" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
+                      Detail Tugas
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-extrabold text-sm">Top Streak Kelas X-9</h3>
+                <button onclick="setTab('streak')" class="text-xs font-bold text-orange-600 hover:underline">Semua</button>
+              </div>
+              <div class="space-y-2.5">
+                ${students.slice(0, 6).map((s, idx) => `
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-6 h-6 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <span class="text-xs font-bold truncate">${esc(s.name)}</span>
+                    </div>
+                    <span class="text-xs font-extrabold ${s.streak > 0 ? "text-orange-600" : "text-slate-400"} shrink-0">${s.streak} hr</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTasksTab(user, isTeacher, isAdmin) {
+      const selectedTask = state.tasks.find((t) => t.id === state.selectedTaskId) || state.tasks[0];
+      const canManage = isTeacher || isAdmin;
+
+      return `
+        <div class="space-y-6">
+          ${canManage ? `
+            <div class="grid lg:grid-cols-2 gap-6">
+              <form onsubmit="createManualTask(event)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+                <h3 class="font-extrabold text-sm">1. Buat Tugas Manual</h3>
+                <input id="new-task-title" type="text" required placeholder="Judul tugas" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="new-task-subject" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+                    <option value="Matematika" ${user.role.includes("Matematika") ? "selected" : ""}>Matematika</option>
+                    <option value="KKA" ${user.role.includes("KKA") ? "selected" : ""}>KKA</option>
+                  </select>
+                  <input id="new-task-deadline" type="date" value="2026-12-22" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                </div>
+                <textarea id="new-task-desc" rows="2" required placeholder="Instruksi tugas..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"></textarea>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">Terbitkan Tugas</button>
+              </form>
+
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+                <h3 class="font-extrabold text-sm">2. AI Pembaca Daftar Tugas (Foto/PDF + Konfirmasi Guru)</h3>
+                <p class="text-xs text-slate-500">Hasil ekstraksi AI wajib diperiksa dan dikonfirmasi guru sebelum dipublikasikan.</p>
+                <input type="file" accept=".pdf,image/*" onchange="simulateAiTaskExtraction(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-orange-100 file:text-orange-700 file:font-bold" />
+                ${state.extractedTaskPreview ? `
+                  <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2">
+                    <p class="text-[11px] font-bold text-amber-800 dark:text-amber-300">Hasil Ekstraksi AI (Perlu Konfirmasi Guru):</p>
+                    <input id="ext-title" type="text" value="${esc(state.extractedTaskPreview.title)}" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-950 text-xs font-bold" />
+                    <textarea id="ext-desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-950 text-xs">${esc(state.extractedTaskPreview.instruction)}</textarea>
+                    <button type="button" onclick="confirmExtractedTask()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                      Konfirmasi & Publikasikan Tugas
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 space-y-3">
+              ${state.tasks.map((t) => `
+                <div onclick="openTaskDetail('${t.id}')" class="cursor-pointer p-4 rounded-2xl border transition ${selectedTask?.id === t.id ? "border-orange-500 bg-orange-50/50 dark:bg-orange-950/30" : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"}">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-[11px] font-bold">${esc(t.subject)}</span>
+                    <span class="text-[11px] text-slate-500">${esc(t.deadline)}</span>
+                  </div>
+                  <h4 class="font-bold text-sm mt-1.5">${esc(t.title)}</h4>
+                  <p class="text-xs text-slate-500 mt-1">Guru: ${esc(t.teacher)} • ${t.submissions.length} pengumpulan</p>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+              ${selectedTask ? `
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-xs font-bold">${esc(selectedTask.subject)}</span>
+                    <span class="text-xs text-slate-500">Tenggat: ${esc(selectedTask.deadline)}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold mt-2">${esc(selectedTask.title)}</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${esc(selectedTask.instruction)}</p>
+                </div>
+
+                ${!canManage ? renderStudentSubmissionBox(user, selectedTask) : renderTeacherGradingBox(selectedTask)}
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentSubmissionBox(user, task) {
+      const existing = task.submissions.find((s) => s.studentUsername === user.username);
+      const draftText = state.draftAnswers[task.id] ?? existing?.answerText ?? "";
+      const fileName = state.draftFiles[task.id] ?? existing?.attachmentName ?? "";
+      const aiReport = state.aiAnalyses[task.id];
+      const lockedFinal = existing?.status === "Dikirim Final";
+
+      return `
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm">Pengumpulan Jawaban Siswa</h4>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${lockedFinal ? "bg-emerald-100 text-emerald-800" : existing?.status === "Perlu Revisi" ? "bg-rose-100 text-rose-800" : "bg-slate-100 text-slate-700"}">
+              Status: ${existing?.status || "Draft"}
+            </span>
+          </div>
+
+          ${existing?.grade !== null && existing?.grade !== undefined ? `
+            <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs">
+              <p class="font-extrabold text-emerald-800 dark:text-emerald-300">Nilai Guru: ${existing.grade}/100</p>
+              <p class="mt-1">Komentar: ${esc(existing.teacherComment || "-")}</p>
+            </div>
+          ` : ""}
+
+          <textarea oninput="updateDraftText('${task.id}', this.value)" rows="4" ${lockedFinal ? "disabled" : ""} placeholder="Tulis langkah penyelesaian / jawaban Anda di sini..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm disabled:opacity-70">${esc(draftText)}</textarea>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Unggah Foto / PDF Jawaban</label>
+            <input type="file" accept=".pdf,image/*" ${lockedFinal ? "disabled" : ""} onchange="attachStudentFile('${task.id}', event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-slate-200 dark:file:bg-slate-800 file:font-bold" />
+            ${fileName ? `<p class="text-xs text-emerald-600 mt-1">Lampiran: ${esc(fileName)}</p>` : ""}
+          </div>
+
+          ${!lockedFinal ? `
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveStudentDraft('${task.id}')" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                Simpan Draft
+              </button>
+              <button type="button" onclick="runAiAnswerAnalysis('${task.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold">
+                ✨ Minta Analisis AI
+              </button>
+              <button type="button" onclick="finalizeStudentSubmission('${task.id}')" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
+                Setor Tugas Final
+              </button>
+            </div>
+          ` : `
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
+              Tugas sudah disetor final. Perubahan hanya dapat dilakukan jika guru mengembalikannya untuk revisi.
+            </p>
+          `}
+
+          ${aiReport ? `
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs space-y-1.5">
+              <p class="font-extrabold text-amber-800 dark:text-amber-300">Hasil Analisis AI (Saran Belajar — Wajib Diverifikasi)</p>
+              <p>${esc(aiReport)}</p>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderTeacherGradingBox(task) {
+      return `
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <h4 class="font-bold text-sm">Daftar Pengumpulan Siswa (${task.submissions.length} Siswa)</h4>
+          ${task.submissions.length === 0 ? `<p class="text-xs text-slate-500">Belum ada siswa yang menyetor tugas ini.</p>` : ""}
+          ${task.submissions.map((sub, idx) => `
+            <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">${esc(sub.studentName)}</span>
+                <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-[11px] font-bold">${esc(sub.status)}</span>
+              </div>
+              <p class="text-xs whitespace-pre-line bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">${esc(sub.answerText)}</p>
+              ${sub.attachmentName ? `<p class="text-[11px] text-slate-500">Lampiran: ${esc(sub.attachmentName)}</p>` : ""}
+              <div class="grid sm:grid-cols-3 gap-2 pt-1">
+                <input id="grade-val-${idx}" type="number" min="0" max="100" value="${sub.grade ?? ""}" placeholder="Nilai (0-100)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+                <input id="grade-msg-${idx}" type="text" value="${esc(sub.teacherComment || "")}" placeholder="Komentar guru..." class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="gradeSubmission('${task.id}', ${idx}, 'Dinilai')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Simpan Nilai</button>
+                <button type="button" onclick="gradeSubmission('${task.id}', ${idx}, 'Perlu Revisi')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Kembalikan untuk Revisi</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderQuizTab(user) {
+      const today = getTodayISO();
+      const alreadyDoneToday = user.role === "Siswa" && user.lastQuizDate === today;
+      const q = DAILY_QUIZ_BANK[state.quizIndex % DAILY_QUIZ_BANK.length];
+
+      return `
+        <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-xs font-bold">Kuis Harian (1x Per Hari) • ${esc(q.subject)}</span>
+            <span class="text-xs text-slate-500">Tanggal: ${today}</span>
+          </div>
+
+          ${alreadyDoneToday ? `
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs space-y-1">
+              <p class="font-extrabold text-emerald-800 dark:text-emerald-300">Kuis Harian Hari Ini Sudah Selesai!</p>
+              <p>Sesuai aturan sistem, kuis harian hanya dapat dikerjakan <strong>1 kali per hari</strong>. Kembali lagi besok untuk mengerjakan kuis berikutnya dan menjaga Fire Streak Anda.</p>
+            </div>
+          ` : `
+            <h3 class="text-base font-extrabold">${esc(q.question)}</h3>
+            <div class="space-y-2.5">
+              ${q.options.map((opt, idx) => `
+                <button type="button" onclick="selectQuizOption(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border text-sm transition ${state.selectedOption === idx ? "border-orange-500 bg-orange-50 dark:bg-orange-950/50 font-bold" : "border-slate-200 dark:border-slate-800 hover:border-orange-300"}">
+                  ${String.fromCharCode(65 + idx)}. ${esc(opt)}
+                </button>
+              `).join("")}
+            </div>
+            <button type="button" onclick="submitQuizAttempt()" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
+              Kirim Jawaban Kuis Harian
+            </button>
+          `}
+
+          ${state.quizFeedback ? `
+            <div class="p-4 rounded-2xl ${state.quizFeedback.correct ? "bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800" : "bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800"} text-xs space-y-1">
+              <p class="font-extrabold">${state.quizFeedback.correct ? "Jawaban Tepat! Kuis harian tercatat." : "Belum tepat. Pelajari pembahasannya berikut ini:"}</p>
+              <p>${esc(state.quizFeedback.explanation)}</p>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderStreakTab(user) {
+      const students = state.users.filter((u) => u.role === "Siswa").sort((a, b) => (b.streak || 0) - (a.streak || 0));
+      const scaleGuide = [
+        ["0 hari", "Padam (Tidak menyetor tugas & kuis dalam 1 hari)"],
+        ["1–10 hari", "Kuning"],
+        ["11–50 hari", "Oranye"],
+        ["51–100 hari", "Merah"],
+        ["101–150 hari", "Biru"],
+        ["151–200 hari", "Ungu"],
+        ["201–250 hari", "Hijau"],
+        ["251–300 hari", "Pelangi"],
+        ["> 300 hari", "Variasi kelipatan 50 hari"]
+      ];
+
+      return `
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+            <h3 class="font-extrabold text-sm">Aturan Otomatis Fire Streak</h3>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+              <li>Streak tidak dapat diubah atau ditambah secara manual oleh pengguna.</li>
+              <li>Api bertambah otomatis <strong>+1 hari</strong> saat siswa menyetor tugas final atau menyelesaikan kuis harian (maksimal 1x per hari).</li>
+              <li>Jika siswa tidak menyetor tugas dan tidak mengerjakan kuis pada 1 hari penuh, api streak otomatis <strong>padam dan reset menjadi 0</strong>.</li>
+            </ul>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs pt-2">
+              ${scaleGuide.map(([range, color]) => `
+                <div class="py-2 flex justify-between gap-2">
+                  <span class="font-semibold shrink-0">${range}</span>
+                  <span class="font-bold text-orange-600 dark:text-orange-400 text-right">${color}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="font-extrabold text-sm mb-4">Leaderboard Fire Streak — Kelas X-9 (32 Siswa)</h3>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${students.map((s, idx) => {
+                const m = getStreakMeta(s.streak || 0);
+                return `
+                  <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold truncate">${esc(s.name)}</p>
+                        <p class="text-[11px] text-slate-500">Tugas: ${s.tasksDone} • Kuis: ${s.quizDone}</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r ${m.gradient} text-white shrink-0">
+                      ${s.streak} Hari (${m.label})
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminTab() {
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <div>
+            <h3 class="font-extrabold text-base">Manajemen Pengguna & Persetujuan Guru (Admin)</h3>
+            <p class="text-xs text-slate-500">Total ${state.users.length} akun terdaftar. Streak siswa dikelola otomatis oleh sistem.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                  <th class="py-2.5 pr-3">Nama</th>
+                  <th class="py-2.5 pr-3">Peran</th>
+                  <th class="py-2.5 pr-3">Username</th>
+                  <th class="py-2.5 pr-3">Status</th>
+                  <th class="py-2.5">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${state.users.map((u) => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold">${esc(u.name)}</td>
+                    <td class="py-2.5 pr-3">${esc(u.role)}</td>
+                    <td class="py-2.5 pr-3 font-mono text-[11px]">${esc(u.username)}</td>
+                    <td class="py-2.5 pr-3">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.status === "Aktif" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${esc(u.status)}</span>
+                    </td>
+                    <td class="py-2.5">
+                      ${u.role !== "Admin" ? `
+                        <button onclick="toggleUserStatus(${u.id})" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-orange-600 hover:text-white font-bold">
+                          ${u.status === "Aktif" ? "Nonaktifkan" : "Setujui Akun"}
+                        </button>
+                      ` : "-"}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileTab(user) {
+      return `
+        <div class="max-w-2xl mx-auto space-y-6">
+          <!-- INFORMASI AKUN (USERNAME TERKUNCI) -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4">
+            <div>
+              <h3 class="font-extrabold text-base">Identitas Akun Pengguna</h3>
+              <p class="text-xs text-slate-500">Username bersifat tetap dan tidak dapat diubah untuk menjaga integritas data kelas.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950">
+                <span class="text-slate-500">Nama Lengkap</span>
+                <p class="font-bold mt-0.5">${esc(user.name)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500">Username (Terkunci)</span>
+                  <span class="text-[10px] font-bold text-slate-400">🔒 Tidak dapat diubah</span>
+                </div>
+                <input type="text" value="${esc(user.username)}" readonly disabled
+                  class="mt-1 w-full bg-transparent font-mono font-bold text-slate-700 dark:text-slate-300 cursor-not-allowed focus:outline-none" />
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950">
+                <span class="text-slate-500">Peran</span>
+                <p class="font-bold mt-0.5">${esc(user.role)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950">
+                <span class="text-slate-500">Kelas & Kode</span>
+                <p class="font-bold mt-0.5">${esc(user.className)} (${CLASS_CODE})</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- GANTI PASSWORD SENDIRI -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4">
+            <div>
+              <h3 class="font-extrabold text-base">Ganti Password Akun</h3>
+              <p class="text-xs text-slate-500">Anda dapat memperbarui password Anda sendiri kapan saja tanpa mengubah username.</p>
+            </div>
+            <form onsubmit="handleChangePassword(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-500 mb-1">Password Lama</label>
+                <input id="old-password" type="password" required placeholder="Masukkan password saat ini"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 mb-1">Password Baru</label>
+                  <input id="new-password" type="password" required minlength="4" placeholder="Minimal 4 karakter"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-500 mb-1">Konfirmasi Password Baru</label>
+                  <input id="confirm-password" type="password" required minlength="4" placeholder="Ulangi password baru"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+                </div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
+                Simpan Password Baru
+              </button>
+            </form>
+          </div>
+
+          <!-- PREFERENSI NOTIFIKASI -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-2">
+            <p class="text-xs font-extrabold mb-2">Preferensi Kanal Notifikasi</p>
+            ${[
+              ["inApp", "Notifikasi Dalam Aplikasi (In-App)"],
+              ["browser", "Notifikasi Browser / Push"],
+              ["email", "Notifikasi Email"],
+              ["whatsapp", "Notifikasi WhatsApp"]
+            ].map(([key, label]) => `
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs cursor-pointer">
+                <span>${label}</span>
+                <input type="checkbox" ${state.notifPrefs[key] ? "checked" : ""} onchange="togglePref('${key}')" class="accent-orange-600 w-4 h-4" />
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. EVENT HANDLERS GLOBAL
+    // =========================================================================
+    window.toggleDark = () => { state.dark = !state.dark; saveState(); render(); };
+    window.setAuthMode = (m) => { state.authMode = m; render(); };
+    window.setTab = (t) => { state.activeTab = t; saveState(); render(); };
+    window.toggleNotifPanel = () => { state.showNotifPanel = !state.showNotifPanel; render(); };
+    window.markAllNotifRead = () => { state.notifications.forEach((n) => n.read = true); saveState(); render(); };
+    window.togglePref = (k) => { state.notifPrefs[k] = !state.notifPrefs[k]; saveState(); notify("Preferensi notifikasi disimpan."); };
+
+    window.handleLogin = handleLogin;
+    window.handleRegister = handleRegister;
+    window.handleChangePassword = handleChangePassword;
+    window.logout = logout;
+
+    window.openTaskDetail = (id) => {
+      state.selectedTaskId = id;
+      state.activeTab = "tasks";
+      saveState();
+      render();
+    };
+
+    window.createManualTask = (e) => {
+      e.preventDefault();
+      const title = document.getElementById("new-task-title").value.trim();
+      const subject = document.getElementById("new-task-subject").value;
+      const deadline = document.getElementById("new-task-deadline").value;
+      const instruction = document.getElementById("new-task-desc").value.trim();
+      const newTask = {
+        id: "task-" + Date.now(),
+        title,
+        subject,
+        className: "Kelas X-9",
+        teacher: state.currentUser.name,
+        createdAt: getTodayISO(),
+        deadline,
+        instruction,
+        submissions: []
+      };
+      state.tasks.unshift(newTask);
+      state.selectedTaskId = newTask.id;
+      saveState();
+      notify("Tugas baru berhasil diterbitkan untuk Kelas X-9.");
+      render();
+    };
+
+    window.simulateAiTaskExtraction = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      state.extractedTaskPreview = {
+        title: `Tugas Ekstraksi dari ${file.name}`,
+        instruction: "Selesaikan seluruh butir soal pada dokumen terlampir beserta langkah pengerjaannya secara lengkap."
+      };
+      render();
+      notify("AI berhasil mengekstrak draf tugas. Silakan periksa & konfirmasi.");
+    };
+
+    window.confirmExtractedTask = () => {
+      const title = document.getElementById("ext-title")?.value.trim();
+      const instruction = document.getElementById("ext-desc")?.value.trim();
+      if (!title) return;
+      const newTask = {
+        id: "task-" + Date.now(),
+        title,
+        subject: state.currentUser.role.includes("KKA") ? "KKA" : "Matematika",
+        className: "Kelas X-9",
+        teacher: state.currentUser.name,
+        createdAt: getTodayISO(),
+        deadline: "2026-12-23",
+        instruction,
+        submissions: []
+      };
+      state.tasks.unshift(newTask);
+      state.extractedTaskPreview = null;
+      state.selectedTaskId = newTask.id;
+      saveState();
+      notify("Tugas hasil ekstraksi AI telah dikonfirmasi & dipublikasikan.");
+      render();
+    };
+
+    window.updateDraftText = (taskId, val) => {
+      state.draftAnswers[taskId] = val;
+      saveState();
+    };
+
+    window.attachStudentFile = (taskId, e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        state.draftFiles[taskId] = file.name;
+        saveState();
+        render();
+      }
+    };
+
+    window.saveStudentDraft = (taskId) => {
+      const task = state.tasks.find((t) => t.id === taskId);
+      const ans = (state.draftAnswers[taskId] || "").trim();
+      if (!task || !ans) {
+        notify("Tulis jawaban terlebih dahulu sebelum menyimpan draft.");
+        return;
+      }
+      let sub = task.submissions.find((s) => s.studentUsername === state.currentUser.username);
+      if (sub && sub.status === "Dikirim Final") {
+        notify("Tugas sudah dikirim final.");
+        return;
+      }
+      if (!sub) {
+        sub = {
+          studentUsername: state.currentUser.username,
+          studentName: state.currentUser.name,
+          answerText: ans,
+          attachmentName: state.draftFiles[taskId] || "",
+          status: "Draft",
+          submittedAt: "Draft",
+          grade: null,
+          teacherComment: ""
+        };
+        task.submissions.push(sub);
+      } else {
+        sub.answerText = ans;
+        sub.attachmentName = state.draftFiles[taskId] || sub.attachmentName;
+        sub.status = "Draft";
+      }
+      saveState();
+      notify("Draft jawaban tersimpan.");
+      render();
+    };
+
+    window.runAiAnswerAnalysis = (taskId) => {
+      const ans = (state.draftAnswers[taskId] || "").trim();
+      if (!ans) {
+        notify("Isi draf jawaban terlebih dahulu agar AI dapat menganalisisnya.");
+        return;
+      }
+      state.aiAnalyses[taskId] =
+        `Struktur jawaban (${ans.length} karakter) sudah mengarah pada inti pertanyaan. Saran perbaikan: pastikan setiap langkah perhitungan/logika dituliskan secara eksplisit dan periksa kembali kesimpulan akhir Anda.`;
+      saveState();
+      render();
+    };
+
+    window.finalizeStudentSubmission = (taskId) => {
+      const task = state.tasks.find((t) => t.id === taskId);
+      const ans = (state.draftAnswers[taskId] || "").trim();
+      if (!task || !ans) {
+        notify("Isi jawaban sebelum menyetor tugas final.");
+        return;
+      }
+      let sub = task.submissions.find((s) => s.studentUsername === state.currentUser.username);
+      if (sub && sub.status === "Dikirim Final") {
+        notify("Anda sudah menyetor tugas ini secara final.");
+        return;
+      }
+      if (!sub) {
+        sub = {
+          studentUsername: state.currentUser.username,
+          studentName: state.currentUser.name,
+          answerText: ans,
+          attachmentName: state.draftFiles[taskId] || "",
+          status: "Dikirim Final",
+          submittedAt: getTodayISO(),
+          grade: null,
+          teacherComment: ""
+        };
+        task.submissions.push(sub);
+      } else {
+        sub.answerText = ans;
+        sub.attachmentName = state.draftFiles[taskId] || sub.attachmentName;
+        sub.status = "Dikirim Final";
+        sub.submittedAt = getTodayISO();
+      }
+
+      let streakAdded = false;
+      if (state.currentUser.role === "Siswa") {
+        const u = state.users.find((x) => x.id === state.currentUser.id);
+        if (u) {
+          u.tasksDone += 1;
+          streakAdded = recordDailyStreakActivity(u, "task");
+          state.currentUser = u;
+        }
+      }
+      saveState();
+      notify(streakAdded
+        ? "Tugas berhasil disetor! Fire Streak otomatis bertambah +1 hari."
+        : "Tugas berhasil disetor! (Fire Streak hari ini sudah tercatat sebelumnya).");
+      render();
+    };
+
+    window.gradeSubmission = (taskId, idx, status) => {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task || !task.submissions[idx]) return;
+      const val = document.getElementById(`grade-val-${idx}`)?.value;
+      const msg = document.getElementById(`grade-msg-${idx}`)?.value || "";
+      task.submissions[idx].grade = val !== "" ? Number(val) : null;
+      task.submissions[idx].teacherComment = msg;
+      task.submissions[idx].status = status;
+      saveState();
+      notify(status === "Dinilai" ? "Nilai & komentar berhasil disimpan." : "Tugas dikembalikan ke siswa untuk revisi.");
+      render();
+    };
+
+    window.selectQuizOption = (idx) => { state.selectedOption = idx; render(); };
+
+    window.submitQuizAttempt = () => {
+      const today = getTodayISO();
+      const u = state.users.find((x) => x.id === state.currentUser.id);
+      if (u && u.role === "Siswa" && u.lastQuizDate === today) {
+        notify("Kuis harian hanya bisa dikerjakan 1 kali per hari.");
+        return;
+      }
+      if (state.selectedOption === null) {
+        notify("Pilih salah satu opsi jawaban kuis.");
+        return;
+      }
+
+      const q = DAILY_QUIZ_BANK[state.quizIndex % DAILY_QUIZ_BANK.length];
+      const correct = state.selectedOption === q.correctIndex;
+      state.quizFeedback = { correct, explanation: q.explanation };
+      state.quizIndex += 1;
+      state.selectedOption = null;
+
+      let streakAdded = false;
+      if (u && u.role === "Siswa") {
+        u.lastQuizDate = today;
+        u.quizDone += 1;
+        streakAdded = recordDailyStreakActivity(u, "quiz");
+        state.currentUser = u;
+      }
+      saveState();
+      notify(streakAdded
+        ? "Kuis harian selesai! Fire Streak otomatis bertambah +1 hari."
+        : "Kuis harian selesai! (Fire Streak hari ini sudah tercatat sebelumnya).");
+      render();
+    };
+
+    window.toggleUserStatus = (id) => {
+      const u = state.users.find((x) => x.id === id);
+      if (!u) return;
+      u.status = u.status === "Aktif" ? "Menunggu Persetujuan Admin" : "Aktif";
+      saveState();
+      notify(`Status akun ${u.name} diubah menjadi ${u.status}.`);
+      render();
+    };
+
+    // =========================================================================
+    // 9. RENDER ROOT
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("app");
+      root.innerHTML = `
+        ${state.toast ? `
+          <div class="fixed bottom-20 md:bottom-6 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold shadow-xl">
+            ${esc(state.toast)}
+          </div>
+        ` : ""}
+        ${state.currentUser ? renderWorkspace() : renderAuthView()}
+      `;
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    saveState();
+    render();
+  </script>
+</body>
+</html>
